@@ -271,12 +271,14 @@ module gf180mcu_ocd_sc_rt12t3v3__dff_1 (
 	
 	input CLK,
 	input D,
-	output Q
+	output Q,
+	output QN
 );
 
 reg state;
 always @(posedge CLK) state <= D;
 assign Q = state;
+assign QN = ~state;
 
 endmodule
 
@@ -290,12 +292,14 @@ module gf180mcu_ocd_sc_rt12t3v3__dffn_1 (
 	
 	input CLKN,
 	input D,
-	output Q
+	output Q,
+	output QN
 );
 
 reg state;
 always @(negedge CLKN) state <= D;
 assign Q = state;
+assign QN = ~state;
 
 endmodule
 
@@ -311,7 +315,8 @@ module gf180mcu_ocd_sc_rt12t3v3__dffsr_1 (
 	input D,
 	input RN,
 	input SN,
-	output Q
+	output Q,
+	output QN
 );
 
 reg state;
@@ -332,6 +337,7 @@ always @(posedge CLK or posedge sr) begin
 end
 
 assign Q = state;
+assign QN = ~state;
 
 endmodule
 
